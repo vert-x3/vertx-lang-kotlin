@@ -53,6 +53,10 @@ import java.util.concurrent.TimeUnit
  * @param localAddress  Set the local interface to bind for network connections. When the local address is null, it will pick any local address, the default local address is null.
  * @param logActivity  Set to true to enabled network activity logging: Netty's pipeline is configured for logging on Netty's logger.
  * @param login  Sets the login to use if the STOMP server is secured.
+ * @param maxBodyLength  Sets the maximum body length accepted by the client.
+ * @param maxHeaderLength  Sets the maximum length of a header name or value accepted by the client.
+ * @param maxHeaderLineLength  Sets the maximum byte length of a single line (command or header line) accepted before the body section. This bounds byte accumulation in the frame parser when receiving frames from a server. Set to 0 or a negative value to disable the limit.
+ * @param maxHeaders  Sets the maximum number of headers accepted per frame.
  * @param metricsName  Set the metrics name identifying the reported metrics, useful for grouping metrics with the same name.
  * @param nonProxyHosts  Set a list of remote hosts that are not proxied when the client is configured to use a proxy. This list serves the same purpose than the JVM <code>nonProxyHosts</code> configuration. <p> Entries can use the <i>*</i> wildcard character for pattern matching, e.g <i>*.example.com</i> matches <i>www.example.com</i>.
  * @param openSslEngineOptions 
@@ -120,6 +124,10 @@ fun stompClientOptionsOf(
   localAddress: String? = null,
   logActivity: Boolean? = null,
   login: String? = null,
+  maxBodyLength: Int? = null,
+  maxHeaderLength: Int? = null,
+  maxHeaderLineLength: Int? = null,
+  maxHeaders: Int? = null,
   metricsName: String? = null,
   nonProxyHosts: Iterable<String>? = null,
   openSslEngineOptions: io.vertx.core.net.OpenSSLEngineOptions? = null,
@@ -230,6 +238,18 @@ fun stompClientOptionsOf(
   }
   if (login != null) {
     this.setLogin(login)
+  }
+  if (maxBodyLength != null) {
+    this.setMaxBodyLength(maxBodyLength)
+  }
+  if (maxHeaderLength != null) {
+    this.setMaxHeaderLength(maxHeaderLength)
+  }
+  if (maxHeaderLineLength != null) {
+    this.setMaxHeaderLineLength(maxHeaderLineLength)
+  }
+  if (maxHeaders != null) {
+    this.setMaxHeaders(maxHeaders)
   }
   if (metricsName != null) {
     this.setMetricsName(metricsName)

@@ -50,6 +50,7 @@ import java.util.concurrent.TimeUnit
  * @param maxBodyLength  Sets the max body length accepted by the server. 10 Mb by default.
  * @param maxFrameInTransaction  Sets the maximum number of frame that can be added in a transaction. If the number of frame added to a transaction exceeds this threshold, the client receives an <code>ERROR</code> frame and is disconnected. The default is 1000.
  * @param maxHeaderLength  Sets the max header length.
+ * @param maxHeaderLineLength  Sets the maximum byte length of a single line (command or header line) accepted before the body section. This bounds pre-authentication byte accumulation in the frame parser.
  * @param maxHeaders  Sets the maximum number of headers. 1000 by default.
  * @param maxSubscriptionsByClient  Sets the maximum of subscriptions a client is allowed to register. If a client exceeds this number, it receives an error and the connection is closed.
  * @param openSslEngineOptions 
@@ -119,6 +120,7 @@ fun stompServerOptionsOf(
   maxBodyLength: Int? = null,
   maxFrameInTransaction: Int? = null,
   maxHeaderLength: Int? = null,
+  maxHeaderLineLength: Int? = null,
   maxHeaders: Int? = null,
   maxSubscriptionsByClient: Int? = null,
   openSslEngineOptions: io.vertx.core.net.OpenSSLEngineOptions? = null,
@@ -225,6 +227,9 @@ fun stompServerOptionsOf(
   }
   if (maxHeaderLength != null) {
     this.setMaxHeaderLength(maxHeaderLength)
+  }
+  if (maxHeaderLineLength != null) {
+    this.setMaxHeaderLineLength(maxHeaderLineLength)
   }
   if (maxHeaders != null) {
     this.setMaxHeaders(maxHeaders)

@@ -26,8 +26,10 @@ fun redisClusterConnectOptionsOf(
   connectionStrings: Iterable<String>? = null,
   endpoints: Iterable<String>? = null,
   hashSlotCacheTTL: Long? = null,
+  maxLineLength: Int? = null,
   maxMultiLength: Int? = null,
   maxNestedArrays: Int? = null,
+  maxStringLength: Long? = null,
   maxWaitingHandlers: Int? = null,
   password: String? = null,
   preferredProtocolVersion: ProtocolVersion? = null,
@@ -51,11 +53,17 @@ fun redisClusterConnectOptionsOf(
   if (hashSlotCacheTTL != null) {
     this.setHashSlotCacheTTL(hashSlotCacheTTL)
   }
+  if (maxLineLength != null) {
+    this.setMaxLineLength(maxLineLength)
+  }
   if (maxMultiLength != null) {
     this.setMaxMultiLength(maxMultiLength)
   }
   if (maxNestedArrays != null) {
     this.setMaxNestedArrays(maxNestedArrays)
+  }
+  if (maxStringLength != null) {
+    this.setMaxStringLength(maxStringLength)
   }
   if (maxWaitingHandlers != null) {
     this.setMaxWaitingHandlers(maxWaitingHandlers)

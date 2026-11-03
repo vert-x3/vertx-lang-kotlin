@@ -38,10 +38,12 @@ import io.vertx.redis.client.RedisTopology
  * @param endpoints  Set the endpoints to use while connecting to the redis server. Only the cluster mode will consider more than 1 element. If more are provided, they are not considered by the client when in single server mode.
  * @param hashSlotCacheTTL  Sets the TTL of the hash slot cache. The TTL is expressed in milliseconds. Defaults to 1000 millis (1 second). <p> This is only meaningful in case of a  Redis client and is ignored otherwise. </p> <strong>Note:</strong> this method will be deprecated since Vert.x 5.1, where the configuration of (cluster) hash slot cache TTL and (sentinel) topology cache TTL will be unified. Currently, <code>hashSlotCacheTTL</code> applies only to cluster clients and <code>topologyCacheTTL</code> applies only to sentinel clients.
  * @param masterName  Set the name of the master set. <p> This is only meaningful in case of a  Redis client and is ignored otherwise. </p>
+ * @param maxLineLength  Set the maximum length (in bytes) of a single RESP line (a simple string, an error, or a type header) that may be buffered before its <code>\r\n</code> terminator is found. Lines exceeding this limit cause the connection to be closed with an error. The default value is 128 KB.
  * @param maxMultiLength  Set the maximum number of elements allowed in any single RESP multi-bulk response (array, map, set, push, attribute). Responses exceeding this limit cause the connection to be closed with an error. The default value is 65535. <p> Users with legitimate large responses (e.g. large <code>LRANGE</code>) can increase this value.
  * @param maxNestedArrays  Tune how much nested arrays are allowed on a redis response. This affects the parser performance.
  * @param maxPoolSize  Set the maximum size of the connection pool. <p> By default, the maximum pool size is 6. <p> When working with cluster or sentinel, this value should be at least the total number of cluster member (or number of sentinels + 1).
  * @param maxPoolWaiting  Set the maximum number of requests waiting for a connection from the pool. <p> By default, the maximum number of waiting requests size is 24.
+ * @param maxStringLength  Set the maximum length (in bytes) of a single RESP bulk (bulk string or verbatim string) payload. Responses exceeding this limit cause the connection to be closed with an error. The default value is 512 MB.
  * @param maxWaitingHandlers  The client will always work on pipeline mode, this means that messages can start queueing. You can control how much backlog you're willing to accept. This methods sets how much handlers is the client willing to queue.
  * @param metricsName  Set the metrics name identifying the reported metrics, useful for grouping metrics with the same name.
  * @param netClientOptions  Set the net client options to be used while connecting to the redis server. Use this to tune your connection.
@@ -70,10 +72,12 @@ fun redisOptionsOf(
   endpoints: Iterable<String>? = null,
   hashSlotCacheTTL: Long? = null,
   masterName: String? = null,
+  maxLineLength: Int? = null,
   maxMultiLength: Int? = null,
   maxNestedArrays: Int? = null,
   maxPoolSize: Int? = null,
   maxPoolWaiting: Int? = null,
+  maxStringLength: Long? = null,
   maxWaitingHandlers: Int? = null,
   metricsName: String? = null,
   netClientOptions: io.vertx.core.net.NetClientOptions? = null,
@@ -116,6 +120,9 @@ fun redisOptionsOf(
   if (masterName != null) {
     this.setMasterName(masterName)
   }
+  if (maxLineLength != null) {
+    this.setMaxLineLength(maxLineLength)
+  }
   if (maxMultiLength != null) {
     this.setMaxMultiLength(maxMultiLength)
   }
@@ -127,6 +134,9 @@ fun redisOptionsOf(
   }
   if (maxPoolWaiting != null) {
     this.setMaxPoolWaiting(maxPoolWaiting)
+  }
+  if (maxStringLength != null) {
+    this.setMaxStringLength(maxStringLength)
   }
   if (maxWaitingHandlers != null) {
     this.setMaxWaitingHandlers(maxWaitingHandlers)
