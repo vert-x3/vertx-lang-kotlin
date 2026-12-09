@@ -28,8 +28,8 @@ import java.util.concurrent.TimeUnit
  * @param crlValues  Add a CRL value
  * @param enabledCipherSuites  Add an enabled cipher suite, appended to the ordered suites.
  * @param enabledSecureTransportProtocols  Sets the list of enabled SSL/TLS protocols.
- * @param keyExchangeGroups  Set the list of key exchange group names to use for TLS connections. <p> The effective groups used during the TLS handshake depend on the [io.vertx.core.net.SSLOptions]: <ul>   <li>: uses the specified groups as-is, or engine defaults if <code>null</code></li>   <li>: prepends <code>X25519MLKEM768</code> if not already present</li>   <li>: replaces the list with only <code>X25519MLKEM768</code></li> </ul>
- * @param pqcEnforcementPolicy  Set the post-quantum cryptography enforcement policy. <p> When set to  or , the SSL engine will be automatically switched to OpenSSL if not already configured.
+ * @param keyExchangeGroups  Set the list of key exchange group names to use for TLS connections. <p> The effective groups used during the TLS handshake depend on the [io.vertx.core.net.SSLOptions]: <ul>   <li>: uses the specified groups as-is, or engine defaults if <code>null</code></li>   <li>: prepends <code>X25519MLKEM768</code> if not already present</li>   <li>: replaces the list with only <code>X25519MLKEM768</code></li> </ul> <p> This property is resolved at startup and cannot be changed at runtime via <code>updateSSLOptions</code>.
+ * @param pqcEnforcementPolicy  Set the post-quantum cryptography enforcement policy. <p> When set to  or , the SSL engine will be automatically switched to OpenSSL if not already configured. <p> This property is resolved at startup and cannot be changed at runtime via <code>updateSSLOptions</code>.
  * @param sslHandshakeTimeout  Set the SSL handshake timeout, default time unit is seconds.
  * @param sslHandshakeTimeoutUnit  Set the SSL handshake timeout unit. If not specified, default is seconds.
  * @param trustOptions  Set the trust options.
