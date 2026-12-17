@@ -55,6 +55,7 @@ import java.util.concurrent.TimeUnit
  * @param keyCertOptions  Set the key/cert options.
  * @param keyStoreOptions  Set the key/cert options in jks format, aka Java keystore.
  * @param localAddress  Set the local interface to bind for network connections. When the local address is null, it will pick any local address, the default local address is null.
+ * @param localInfileDirectory  Set the directory the client is allowed to read local files from when the server issues a <code>LOCAL INFILE</code> request, as used by <code>LOAD DATA LOCAL INFILE</code>. <p>This option is <code>null</code> by default, which means the feature is <em>disabled</em>: the client does not advertise the <code>CLIENT_LOCAL_FILES</code> capability and refuses any file request the server sends anyway, failing the query instead of sending file content. <p>When set, a file request is honored only if the requested file is a regular file located under this directory, subdirectories included. The directory and the requested file are both fully resolved before the comparison, so symbolic links and <code>..</code> segments that escape the directory are rejected. There is deliberately no value that allows the whole filesystem. <p>A file request is never honored for a prepared statement, whatever this option is set to.
  * @param logActivity  Set to true to enabled network activity logging: Netty's pipeline is configured for logging on Netty's logger.
  * @param maxAllowedPacket  Set the maximum size of a cumulative reassembled MySQL message, in bytes. This limits how much memory the client will allocate when reassembling multi-packet messages.
  * @param metricsName  Set the metrics name identifying the reported metrics, useful for grouping metrics with the same name.
@@ -131,6 +132,7 @@ fun mySQLConnectOptionsOf(
   keyCertOptions: io.vertx.core.net.KeyCertOptions? = null,
   keyStoreOptions: io.vertx.core.net.JksOptions? = null,
   localAddress: String? = null,
+  localInfileDirectory: String? = null,
   logActivity: Boolean? = null,
   maxAllowedPacket: Int? = null,
   metricsName: String? = null,
@@ -250,6 +252,9 @@ fun mySQLConnectOptionsOf(
   }
   if (localAddress != null) {
     this.setLocalAddress(localAddress)
+  }
+  if (localInfileDirectory != null) {
+    this.setLocalInfileDirectory(localInfileDirectory)
   }
   if (logActivity != null) {
     this.setLogActivity(logActivity)
